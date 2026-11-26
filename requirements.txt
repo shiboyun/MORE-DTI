@@ -1,0 +1,16 @@
+torch>=2.0.1
+numpy
+pandas
+tqdm>=4.33.1
+prefetch-generator>=1.0.3
+scikit-learn
+transformers>=4.33.1
+chemprop>=1.6.1
+rdkit
+packaging
+dgl
+
+torch-geometric
+torch-scatter
+biopython
+scipy
