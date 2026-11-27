@@ -12,7 +12,7 @@ MORE-DTI encodes drugs and proteins from three complementary perspectives:
 | 2D Graph | Molecular graph (MPNN) | - |
 | 3D Structure | Conformer (GVP) | PDB/AlphaFold (GVP) |
 
-Drug modalities share a drug expert pool, while protein modalities share a separate protein expert pool. Valid routed elements are grouped by raw entity identity within each expert and modality. Entity-mean matrices define QR subspaces for cross-modal gradient projection; only the projected modality components are aggregated before the optimizer step. The fused representations are used by cross-attention for interaction prediction.
+Drug modalities share a drug expert pool, while protein modalities share a separate protein expert pool. Modality-specific routing and orthogonal gradient projection support adaptive multimodal fusion, followed by cross-attention for interaction prediction.
 
 ## Dependencies
 
@@ -121,21 +121,3 @@ MORE-DTI/
     ├── celegans/               # C. elegans dataset
     └── Independent/            # DrugBank dataset
 ```
-
-## Entity-wise gradient projection
-
-The training entry point imports `Model` and `collate_entity_batch` from `models/entity_mean_owm.py`. Entity IDs follow the dispatched tokens; padding positions are excluded before routing. Entity means are used both to extract modality-indexed gradient components and to construct the other-modality protection subspace. The first layer uses input activations and the second uses hidden activations after activation and dropout. No hook-based gradient decomposition is enabled.
-
-For the total layer gradient G and QR row-space bases Q_m and Q_other, the update is:
-
-```text
-G_m = G Q_m Q_m^T
-G_clean_m = G_m - G_m Q_other Q_other^T
-G_updated = sum_m G_clean_m
-```
-
-One shared n-gram mapping is used across the encoded dataset splits; no split recreates its own token-index mapping.
-
-### QR implementation
-
-`row_basis` normalizes nonzero entity-mean rows, then applies reduced QR with column pivoting to their transpose (`scipy.linalg.qr`, `mode="economic"`, `pivoting=True`). The retained rank uses `max(N, D) * eps * abs(R[0, 0])` against the absolute diagonal of R. Both the source-modality basis and the other-modality protection basis use this procedure. QR runs on CPU and the basis returns to the input device; runtime has not yet been benchmarked. This version uses no SVD fallback and aggregates only projected modality components. Historical SVD experiment results are not QR results.
