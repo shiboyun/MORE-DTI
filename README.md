@@ -1,6 +1,6 @@
-# MORE-DTI: Multi-modal Orthogonal Representation Ensemble for Drug-Target Interaction Prediction
+# MORE-DTI: Multimodal Representation Learning with Gradient-Orthogonalized MoE for Drug–Target Interaction Prediction
 
-This repository provides the official implementation of **MORE-DTI**, a multi-modal drug-target interaction (DTI) prediction framework. It integrates **1D sequence**, **2D molecular graph**, and **3D structural** representations through **Mixture of Experts (MoE)** with **Orthogonal Weight Modification (OWM)** and **contrastive learning**.
+This repository provides the official implementation of **MORE-DTI**, a multi-modal drug-target interaction (DTI) prediction framework. It integrates **1D sequence**, **2D molecular graph**, and **3D structural** representations through a **Cross-Modal Gradient-Orthogonalized Mixture-of-Experts (CGO-MoE)** module.
 
 ## Overview
 
@@ -83,7 +83,6 @@ Key arguments:
 | `--use_contrastive_loss` | True | Enable contrastive learning |
 | `--contrastive_weight` | 0.05 | Contrastive loss weight |
 | `--contrastive_temperature` | 0.1 | Contrastive temperature |
-| `--moe_gate_weight` | 0.0 | MoE gate load-balancing weight |
 
 Logs are saved to `log/{dataset}/` and checkpoints to `checkpoints/`.
 
